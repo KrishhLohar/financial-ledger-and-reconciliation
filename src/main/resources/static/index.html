@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Transaction System</title>
+  <link rel="stylesheet" href="/ledger.css">
+  <script src="/ledger.js" defer></script>
+</head>
+<body>
+  <header><strong>Financial Transaction System</strong><span id="identity"></span>
+    <form id="logout" method="post" action="/logout"><button>Sign out</button></form>
+  </header>
+  <main>
+    <h1>Accounts and ledger</h1>
+    <p id="feedback" role="status"></p>
+    <section class="layout" aria-label="Account operations">
+      <article><h2>Account balances</h2><ul id="accounts"></ul></article>
+      <article class="operator" hidden>
+        <h2>Post a transfer</h2>
+        <form id="transfer">
+          <label>From<select name="from" required></select></label>
+          <label>To<select name="to" required></select></label>
+          <label>Amount (INR)<input name="amount" inputmode="decimal" required placeholder="250.00"></label>
+          <label>Memo<input name="memo" maxlength="200"></label>
+          <button>Post transfer</button>
+        </form>
+        <details><summary>Open a demo account</summary>
+          <form id="open">
+            <label>Name<input name="name" maxlength="100" required></label>
+            <label>Synthetic opening credit (INR)<input name="amount" value="0.00" inputmode="decimal" required></label>
+            <button>Open account</button>
+          </form>
+        </details>
+      </article>
+    </section>
+    <article>
+      <div class="title-row"><h2>Account history</h2><label>Account<select id="history-account"></select></label></div>
+      <div class="scroll"><table><thead><tr><th>Posted (UTC)</th><th>Entry</th><th>Amount</th><th>Memo / reference</th><th>Action</th></tr></thead><tbody id="history"></tbody></table></div>
+      <div class="pagination"><button id="prev" disabled>Previous</button><button id="next" disabled>Next</button></div>
+    </article>
+    <article>
+      <h2>Statement reconciliation</h2>
+      <p>Use the selected account above. Positive amounts are credits and negative amounts are debits.</p>
+      <form id="import" class="operator" hidden>
+        <label>Statement records (JSON)<textarea name="rows" rows="5" required placeholder='[{"externalId":"bank-001","bookedOn":"2026-11-23","amountMinor":-25000,"reference":""}]'></textarea></label>
+        <button>Import statement</button>
+      </form>
+      <div class="scroll"><table><thead><tr><th>Date</th><th>External ID</th><th>Amount</th><th>Status</th><th>Match review</th></tr></thead><tbody id="statements"></tbody></table></div>
+      <div class="pagination"><button id="statement-prev" disabled>Previous</button><button id="statement-next" disabled>Next</button></div>
+    </article>
+  </main>
+</body>
+</html>
